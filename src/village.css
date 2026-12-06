@@ -1,0 +1,84 @@
+.village-root { position: fixed; inset: 0; z-index: 100; background-color: var(--desk); }
+.v { position: absolute; inset: 0; display: flex; flex-direction: column; overflow: hidden; }
+.v .mb { position: relative; flex: none; }
+.v-body { flex: 1; min-height: 0; overflow-y: auto; padding: clamp(12px, 2.4vw, 24px); display: flex; flex-direction: column; gap: clamp(14px, 2vw, 22px); max-width: 1180px; width: 100%; margin: 0 auto; }
+
+.v-grid { display: grid; grid-template-columns: minmax(150px, 1fr) minmax(0, 2.2fr) minmax(170px, 1fr); gap: clamp(14px, 2vw, 22px); align-items: start; }
+.v .inv-items { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; padding: 12px; }
+.v .item { display: grid; place-items: center; min-height: 66px; padding: 6px; background: none; border: 2px solid transparent; color: var(--ink); }
+.v .item:hover { border-color: var(--ink); }
+.v .item.on { background: var(--ink); color: var(--paper); }
+
+.v .stage { border: 2px solid var(--ink); background: var(--ink); box-shadow: 5px 5px 0 #000, 0 0 0 1px #ffffff2e; }
+.v .verbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 8px; }
+.v .verbs button { padding: 10px 6px; background: var(--paper); color: var(--ink); border: 2px solid var(--paper); font: 700 clamp(15px, 1.5vw, 19px)/1 var(--pixel); }
+.v .verbs button:hover, .v .verbs button:focus-visible { background: var(--ink); color: var(--paper); outline: 0; box-shadow: inset 0 0 0 2px var(--paper); }
+.v .scene-title { margin: 0; padding: 4px; text-align: center; background: var(--paper); color: var(--ink); border-block: 2px solid var(--ink); font: 700 17px/1.2 var(--pixel); }
+.v .scene-img { background: var(--paper); }
+.v .scene-img > img { display: block; width: 100%; height: auto; max-height: calc(100svh - 430px); min-height: 150px; object-fit: contain; margin: 0 auto; background: var(--paper); }
+/* scene change: a short black cut, drawn with an overlay (no filters, so phones don't flicker) */
+.v .scene-img { position: relative; }
+.v .scene-img::after { content: ""; position: absolute; inset: 0; background: var(--ink); opacity: 0; pointer-events: none; }
+.v .scene-img.cut::after { animation: cut .34s steps(4) both; }
+@keyframes cut { 0% { opacity: 0; } 50% { opacity: 1; } 100% { opacity: 0; } }
+
+/* the front doors */
+.doorstage { position: relative; overflow: hidden; aspect-ratio: 640 / 363; background: var(--paper); cursor: pointer; contain: paint; }
+.doorstage .behind { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.leaf { position: absolute; top: 0; bottom: 0; width: 50.5%; background-repeat: no-repeat; background-size: 198.02% 100%; transition: transform 1.5s cubic-bezier(.65, 0, .3, 1); }
+/* each half is a plain box showing one side of the picture (they overlap by 1% in the middle),
+   so the browser never has to build a clip mask for a moving layer */
+.leaf.l { left: 0; background-position: 0 0; } .leaf.r { right: 0; background-position: 100% 0; }
+.doorstage.open .leaf.l { transform: translate3d(-102%, 0, 0); } .doorstage.open .leaf.r { transform: translate3d(102%, 0, 0); }
+@media (prefers-reduced-motion: reduce) { .leaf { transition: none; } .v .scene-img.cut::after { animation: none; } }
+
+/* exits: a compass of small squares (red = a way you can go) */
+.compass { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 32px); place-items: center; padding: 12px; background-color: var(--paper); border-bottom: 2px solid var(--ink); }
+.compass > * { width: 22px; height: 22px; padding: 0; }
+.compass .none { visibility: hidden; }
+.compass button { background: var(--red); border: 2px solid var(--ink); box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--ink); }
+.compass button:hover { background: var(--ink); }
+.compass button.lock { background: var(--paper); box-shadow: none; cursor: not-allowed; }
+.c-NW { grid-area: 1 / 1; } .c-N { grid-area: 1 / 2; } .c-NE { grid-area: 1 / 3; }
+.c-W { grid-area: 2 / 1; } .c-E { grid-area: 2 / 3; }
+.c-SW { grid-area: 3 / 1; } .c-S { grid-area: 3 / 2; } .c-SE { grid-area: 3 / 3; }
+.legend { list-style: none; padding: 6px; margin: 0; display: grid; gap: 2px; }
+.legend button { width: 100%; text-align: left; padding: 7px 8px; background: none; border: 0; color: var(--ink); font: 400 16px/1.2 var(--pixel); }
+.legend button b { display: inline-block; min-width: 2.4em; color: var(--red); }
+.legend button:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
+.legend button:disabled { opacity: .4; cursor: not-allowed; }
+
+.v .mac-text { flex: none; }
+.v .log { height: clamp(150px, 24vh, 240px); overflow-y: auto; padding: 14px 18px 10px; font: 400 clamp(16px, 1.5vw, 19px)/1.45 var(--pixel); color: var(--ink); scrollbar-width: thin; scrollbar-color: var(--ink) var(--paper); }
+.v .log p { margin: 0 0 .7em; max-width: 72ch; }
+.v .log .small { font-size: 15px; margin-top: .8em; }
+
+/* the jump scare: the dithered face, full screen */
+.jump { position: fixed; inset: 0; z-index: 200; display: none; background: var(--paper); pointer-events: none; }
+.jump.on { display: grid; place-items: center; animation: boo .9s steps(6) both; }
+.jump img { width: min(100vw, 177vh); height: auto; }
+@keyframes boo { 0% { transform: scale(.8); } 20% { transform: scale(1); } 100% { transform: scale(1.35); opacity: 0; } }
+/* the shake moves the village layer only; transforming <body> would make fixed layers jump */
+.v.shake { animation: shake .1s 8; } @keyframes shake { 25% { transform: translate(-8px, 5px); } 75% { transform: translate(8px, -5px); } }
+
+/* the "last chance" alert box */
+.alert-wrap { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: 16px; background-color: var(--desk); }
+.alert-box { width: min(620px, 100%); }
+.alert-row { display: flex; gap: 18px; align-items: flex-start; }
+.alert-row h3 { font: 700 clamp(20px, 2.4vw, 26px)/1.25 var(--pixel); margin-bottom: 8px; }
+.alert-row p { margin-bottom: 14px; }
+.alert-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 14px; margin-top: 22px; }
+.mbtn.default { outline: 3px solid var(--ink); outline-offset: 3px; }
+.bang { flex: none; width: 54px; height: 54px; display: grid; place-items: center; background: var(--red); color: var(--paper); font: 700 40px/1 var(--pixel); border: 2px solid var(--ink); }
+
+@media (max-width: 760px) {
+  .v-grid { grid-template-columns: 1fr 1fr; }
+  .v .stage { grid-column: 1 / -1; grid-row: 1; }
+  .v .scene-img > img { max-height: none; }
+  .v .mb .go { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .jump.on, .v.shake { animation: none; } }
+
+/* Pixelify Sans' "fi" ligature draws a broken glyph ("first" -> "Arst"). The `font:` shorthand used on
+   titles and buttons re-enables ligatures, so switch them off on everything with a selector that always wins. */
+*:not(#_), *:not(#_)::before, *:not(#_)::after { font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0; }

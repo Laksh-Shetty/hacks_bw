@@ -1,0 +1,85 @@
+/* ───────── the design system: a 1-bit Macintosh desktop, with red for danger ───────── */
+:root {
+  --ink: #0a0a0a; --paper: #f1eee4; --red: #e0170f; --red-dk: #a80d07;
+  --desk: #161b1c; --dots: #6f797b;
+  --pixel: "Pixelify Sans", "Courier New", monospace;
+  --px: 0; --py: 0;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { background: var(--desk); scroll-behavior: smooth; scroll-padding-top: 60px; -webkit-text-size-adjust: 100%; }
+html.in-village, html.in-village body { overflow: hidden; height: 100%; }
+body {
+  font: 400 19px/1.5 var(--pixel); color: var(--paper); overflow-x: hidden;
+  font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0; -webkit-tap-highlight-color: transparent;
+  background-color: var(--desk);
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: inherit; }
+img { max-width: 100%; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* menu bar */
+.mb { position: fixed; z-index: 60; top: 0; left: 0; right: 0; height: 42px; display: flex; align-items: stretch; background: var(--paper); color: var(--ink); border-bottom: 3px solid var(--ink); font: 700 17px/1 var(--pixel); }
+.mb > a, .mb > button, .mb-item > button { display: flex; align-items: center; gap: 8px; padding: 0 14px; background: none; border: 0; color: inherit; font: inherit; text-decoration: none; white-space: nowrap; }
+.mb > a:hover, .mb > button:hover, .mb-item > button:hover, .mb-item > button[aria-expanded="true"] { background: var(--ink); color: var(--paper); }
+.mb .spacer { flex: 1; }
+.mb .dim { opacity: .4; cursor: default; }
+.mb .dim:hover { background: none; color: inherit; }
+.mb .go { background: var(--red); color: var(--paper); border-left: 3px solid var(--ink); padding: 0 18px; }
+.mb .go:hover { background: var(--ink); }
+.apple { width: 14px; height: 15px; background: currentColor; border-radius: 50% 50% 46% 46%; position: relative; flex: none; }
+.apple::before { content: ""; position: absolute; width: 5px; height: 4px; background: currentColor; top: -3px; left: 6px; border-radius: 0 80% 0 80%; }
+.mb-item { position: relative; display: flex; }
+.mb-menu { position: absolute; top: 100%; left: 0; min-width: 230px; background: var(--paper); border: 3px solid var(--ink); border-top: 0; box-shadow: 4px 4px 0 #000; display: grid; z-index: 5; }
+.mb-menu button { display: flex; justify-content: space-between; gap: 18px; padding: 11px 14px; background: none; border: 0; border-bottom: 2px solid var(--ink); text-align: left; font: 700 17px/1.2 var(--pixel); color: var(--ink); }
+.mb-menu button:last-child { border-bottom: 0; }
+.mb-menu button:hover { background: var(--ink); color: var(--paper); }
+.mb .links { display: flex; }
+.mb .links a { display: flex; align-items: center; padding: 0 14px; text-decoration: none; color: inherit; }
+.mb .links a:hover { background: var(--ink); color: var(--paper); }
+.mb > .burger { display: none; }
+@media (max-width: 860px) {
+  .mb .links { display: none; }
+  .mb > .burger { display: flex; }
+  .mb .links.open { display: grid; position: absolute; top: 100%; left: 0; right: 0; background: var(--paper); border-bottom: 3px solid var(--ink); }
+  .mb .links.open a { padding: 15px 18px; border-top: 2px solid var(--ink); font-size: 19px; }
+  .mb .links.open a:hover { background: var(--ink); color: var(--paper); }
+}
+
+/* windows */
+.win { background: var(--paper); color: var(--ink); border: 2px solid var(--ink); box-shadow: 5px 5px 0 #000, 0 0 0 1px #ffffff2e; }
+.win-title { margin: 0; padding: 4px 8px; text-align: center; font: 700 16px/1.2 var(--pixel); color: var(--ink); border-bottom: 2px solid var(--ink); background: repeating-linear-gradient(0deg, var(--ink) 0 1px, transparent 1px 4px); }
+.win-title span { background: var(--paper); padding: 0 10px; }
+.win-title.red { background: repeating-linear-gradient(0deg, var(--red) 0 2px, transparent 2px 5px); }
+.win-body { padding: clamp(16px, 3vw, 32px); }
+
+/* buttons */
+.mbtn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 22px; background: var(--paper); color: var(--ink); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); font: 700 18px/1 var(--pixel); text-decoration: none; }
+.mbtn:hover, .mbtn:focus-visible { background: var(--ink); color: var(--paper); box-shadow: 3px 3px 0 var(--red); }
+.mbtn:active { transform: translate(3px, 3px); box-shadow: none; }
+.mbtn.red { background: var(--red); color: var(--paper); }
+.mbtn.red:hover, .mbtn.red:focus-visible { background: var(--ink); }
+.mbtn.big { min-height: 62px; padding: 0 36px; font-size: clamp(20px, 2.2vw, 26px); }
+.mbtn.sq { width: 46px; padding: 0; }
+.mbtn:disabled { opacity: .4; cursor: not-allowed; box-shadow: none; }
+.mbtn:disabled:hover { background: var(--paper); color: var(--ink); }
+.mbtn.red:disabled:hover { background: var(--red); color: var(--paper); }
+.tri { width: 0; height: 0; border: 8px solid transparent; }
+.tri.l { border-right: 12px solid currentColor; border-left: 0; } .tri.r { border-left: 12px solid currentColor; border-right: 0; }
+
+/* the black curtain used when crossing between the website and the village */
+.curtain { position: fixed; inset: 0; z-index: 1000; background: var(--ink); opacity: 0; pointer-events: none; }
+.curtain.on { opacity: 1; pointer-events: auto; }
+.curtain.flash { background: var(--paper); opacity: 1; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* the dotted desktop pattern: desktop only. On phones (fractional pixel ratios) tiny repeating dots
+   shimmer and cost GPU time, so they get a flat colour instead. */
+@media (hover: hover) and (min-width: 901px) {
+  body, .village-root, .alert-wrap, .mac { background-image: radial-gradient(var(--dots) .9px, transparent 1.2px); background-size: 4px 4px; }
+  .mac { background-image: radial-gradient(#7c8688 .9px, transparent 1.2px); }
+  .compass, .exit-grid { background-image: radial-gradient(var(--ink) 1px, transparent 1.3px); background-size: 4px 4px; }
+}
